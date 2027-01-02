@@ -1,26 +1,17 @@
-#from ex1.ft_garden_data import Plant
-
 class Plant:
-    def __init__(self, plant, height, age):
+    def __init__(self, plant, height, days):
         self.plant = plant
         self.height = height
-        self.age = age
+        self.days = days
 
     def show(self):
-        print(f"{self.plant}: {self.height}cm, {self.age} days old")
+        print(f"{self.plant}: {self.height}cm, {self.days} days old")
 
+    def grow(self):
+        self.height = round(self.height + 0.8, 1)
 
-
-def grow(self):
-    self.height = self.height + 0.8
-
-
-def age(self):
-    self.age += 1
-
-
-Plant.age = age
-Plant.grow = grow
+    def age(self):
+        self.days = self.days + 1
 
 
 def week_of_growth(plant):
@@ -30,9 +21,9 @@ def week_of_growth(plant):
     for i in range(1, 8):
         plant.grow()
         plant.age()
-        print("=== Day {days} ===")
+        print(f"=== Day {i} ===")
         plant.show()
-    print(f"Growth this week: {plant.height - begin}cm")
+    print(f"Growth this week: {round(plant.height - begin, 1)}cm")
 
 
 if __name__ == "__main__":
